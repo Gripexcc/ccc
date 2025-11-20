@@ -183,16 +183,22 @@
       <div id="tableContainer" class="absolute top-[0%] ml-6 w-[93%] px-2">
         <!-- 赠课表格将动态添加到预览容器底部 -->
                 <table class="w-full bg-white/90 backdrop-blur-sm border-collapse shadow-md rounded-lg overflow-hidden" style="table-layout: fixed;">
+                  <style>
+                    /* 确保表格行有足够的高度 */
+                    table tr { height: auto !important; min-height: 3rem !important; }
+                    /* 确保单元格内容有足够的内边距和行高 */
+                    table th, table td { line-height: 1.2 !important; vertical-align: middle !important; }
+                  </style>
                   <col style="width: 20%">
                   <col style="width: 15%">
                   <col style="width: 55%">
                   <col style="width: 10%">
                   <thead>
                     <tr class="bg-gradient-to-r from-blue-50 to-indigo-50 shadow-sm">
-                      <th class="border border-blue-100 p-0.5 py-2 font-bold text-blue-800 text-lg text-center" colspan="1">时间</th>
-                      <th class="border border-blue-100 p-0.5 py-2 font-bold text-blue-800 text-lg text-center">主讲</th>
-                      <th class="border border-blue-100 p-0.5 py-2 font-bold text-blue-800 text-lg text-center">课程内容</th>
-                      <th class="border border-blue-100 p-0.5 py-2 font-bold text-blue-800 text-lg text-center">考试分值</th>
+                      <th class="border border-blue-100 px-[0.3rem] py-2.5 font-bold text-blue-800 text-lg text-center leading-relaxed" colspan="1">时间</th>
+                      <th class="border border-blue-100 px-[0.3rem] py-2.5 font-bold text-blue-800 text-lg text-center leading-relaxed">主讲</th>
+                      <th class="border border-blue-100 px-[0.3rem] py-2.5 font-bold text-blue-800 text-lg text-center leading-relaxed">课程内容</th>
+                      <th class="border border-blue-100 px-[0.3rem] py-2.5 font-bold text-blue-800 text-lg text-center leading-relaxed">考试分值</th>
                     </tr>
                   </thead>
                   <tbody id="previewTableBody">
@@ -887,7 +893,7 @@
           <span>${day}</span>
           <span>${time}</span>
         </div>`;
-        timeCell.className = "px-[0.3rem] py-1 border-2 border-blue-100 text-lg font-medium text-gray-800";
+        timeCell.className = "px-[0.3rem] py-1.5 border-2 border-blue-100 text-lg font-medium text-gray-800 leading-relaxed";
         // 添加明确的背景色和z-index，确保在html2canvas中不会被下方行遮挡
         timeCell.style.backgroundColor = '#ffffff';
         timeCell.style.position = 'relative';
@@ -908,19 +914,19 @@
         // 创建主讲单元格
         const teacherCell = document.createElement('td');
         teacherCell.textContent = teacher;
-        teacherCell.className = "px-[0.3rem] py-1 border-2 border-blue-100 text-lg font-medium text-center text-gray-800";
+        teacherCell.className = "px-[0.3rem] py-1.5 border-2 border-blue-100 text-lg font-medium text-center text-gray-800 leading-relaxed";
         row.appendChild(teacherCell);
         
         // 创建课程内容单元格
         const contentCell = document.createElement('td');
         contentCell.textContent = content;
-        contentCell.className = "px-[0.3rem] py-1 border-2 border-blue-100 text-lg text-left text-gray-800";
+        contentCell.className = "px-[0.3rem] py-1.5 border-2 border-blue-100 text-lg text-left text-gray-800 leading-relaxed";
         row.appendChild(contentCell);
         
         // 创建分值占比单元格
         const scoreCell = document.createElement('td');
         scoreCell.textContent = score;
-        scoreCell.className = "px-[0.3rem] py-1 border-2 border-blue-100 text-lg font-medium text-center text-indigo-600";
+        scoreCell.className = "px-[0.3rem] py-1.5 border-2 border-blue-100 text-lg font-medium text-center text-indigo-600 leading-relaxed";
         row.appendChild(scoreCell);
         
         // 为胡源或白瑞芳的行添加粗体和红色字体样式
